@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "lore-mcp"
+version = "0.2.0"
+description = "Model Context Protocol (MCP) server for Epic Games Lore VCS — powered by the official EpicGames/lore-python (lore-vcs) C-FFI SDK + auto-provisioned lore CLI & loreserver with release update checks"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Arnab Gupta" }]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "lore",
+    "lore-vcs",
+    "unreal-engine",
+    "unreal",
+    "epic-games",
+    "vcs",
+    "version-control",
+    "gamedev",
+]
+dependencies = [
+    "mcp[cli]>=1.2.0",
+    "httpx>=0.27.0",
+    "lore-vcs>=0.15.0; (sys_platform == 'win32' and platform_machine == 'AMD64') or (sys_platform == 'darwin' and platform_machine == 'arm64') or (sys_platform == 'linux' and (platform_machine == 'x86_64' or platform_machine == 'aarch64'))",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+]
+
+[project.scripts]
+lore-mcp = "lore_mcp.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/A-G-U-P-T-A/lore-mcp"
+Repository = "https://github.com/A-G-U-P-T-A/lore-mcp"
+Issues = "https://github.com/A-G-U-P-T-A/lore-mcp/issues"
+Upstream = "https://github.com/EpicGames/lore"
+UpstreamSDK = "https://github.com/EpicGames/lore-python"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/lore_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/lore_mcp",
+    "tests",
+    ".agents",
+    "README.md",
+    "LICENSE",
+    "requirements.txt",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+    "live: live end-to-end tests that download real EpicGames/lore binaries and run loreserver",
+]
